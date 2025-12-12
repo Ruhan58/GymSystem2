@@ -1,0 +1,138 @@
+﻿@model GymSystem2.Models.SubscriptionTableDTO
+@{
+    ViewBag.Title = "Subscription Form";
+    Layout = "~/Views/Shared/_ClientSite.cshtml";
+}
+@using (Html.BeginForm("SubscriptionForm", "ClientSubscriptionPage", FormMethod.Post))
+{
+
+    <section class="classes-section spad" style="padding:60px 0;">
+        <div class="container mt-5">
+
+            <div class="row">
+                <div class="col-lg-6 offset-lg-3 text-center mb-4">
+                    <h2 class="fw-bold text-white">Enroll Now</h2>
+                </div>
+            </div>
+
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+
+                    <div class="card shadow-lg p-5 rounded-4" style="border:0;background-color:darkgrey">
+                        <div class="card-body">
+
+                            <div class="row g-4">
+
+                                <!-- NAME -->
+                                <div class="col-md-6">
+                                    @Html.LabelFor(m => m.UserName, new { @class = "form-label fw-semibold" })
+
+
+                                    @Html.HiddenFor(m => m.UserId)
+
+                                    <input type="text"
+                                           class="form-control"
+                                           value="@Model.UserName"
+                                           readonly />
+                                </div>
+
+                                <!-- NAME 2 -->
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Membership Plan</label>
+                                    @Html.HiddenFor(m => m.MembershipPlanId)
+                                    <input type="text"
+                                           class="form-control"
+                                           value="@Model.MembershipPlanName"
+                                           readonly />
+
+                                </div>
+
+                                <!-- PLAN -->
+                                <!-- PAYMENT METHOD -->
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Payment Method</label>
+                                    @Html.DropDownListFor(m => m.PaymentMethod,
+                                    new List<SelectListItem>
+                                    {
+                                        new SelectListItem{Text="Online Payment (UPI / Card)", Value="Online"},
+                                        new SelectListItem{Text="Cash", Value="Cash"},
+                                        new SelectListItem{Text="Bank Transfer", Value="Bank"}
+                                    },
+                                    "-- Select Payment Method --",
+                                    new { @class = "form-control" })
+                                </div>
+                                <div class="col-md-6">
+                                    @Html.LabelFor(m => m.Amount, new { @class = "form-label fw-semibold" })
+                                  
+                                    @Html.TextBoxFor(m => m.Amount, new { @class = "form-control",@readonly="readonly" })
+
+                                </div>
+                                <!-- START DATE -->
+                                <div class="col-md-6">
+                                    @Html.LabelFor(m => m.StartDate, new { @class = "form-label" })
+                                    @Html.TextBoxFor(m => m.StartDate,
+                                    new { @class = "form-control", type = "date", id = "StartDate" })
+                                    @Html.HiddenFor(m => m.DurationMonth, new { id = "DurationInMonths" })
+                                </div>
+
+                                <!-- END DATE -->
+                                <div class="col-md-6">
+
+
+                                    @Html.LabelFor(m => m.EndDate, new { @class = "form-label fw-semibold" })
+                                    @Html.TextBoxFor(m => m.EndDate,
+                                    new { @class = "form-control", type = "date", id = "EndDate", @readonly = "readonly" })
+                                </div>
+
+
+
+                            </div>
+
+                            <!-- SUBMIT BUTTON -->
+                            <div class="text-center mt-5">
+
+                                <input type="submit" class="btn btn-dark btn-lg px-5 py-2 rounded-3" value="Submit Subscription" />
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+}
+@if (TempData["msg"] != null)
+{
+    <script>
+       alert('@TempData["msg"]');
+    </script>
+
+}
+
+@section JsSection
+    {
+    <script>
+        $(document).ready(function () {
+            $("#StartDate").on("change", function () {
+                let startDate = $("#StartDate").val();
+                let duration = $("#DurationInMonths").val();
+
+                if (startDate !== "" && duration !== "") {
+                    let start = new Date(startDate);
+                    start.setMonth(start.getMonth() + parseInt(duration));
+
+                    let year = start.getFullYear();
+                    let month = ("0" + (start.getMonth() + 1)).slice(-2);
+                    let day = ("0" + start.getDate()).slice(-2);
+
+                    $("#EndDate").val(`${year}-${month}-${day}`);
+                }
+            });
+
+        });
+    </script>
+
+}
+

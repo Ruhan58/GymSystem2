@@ -1,0 +1,138 @@
+﻿@using GymSystem2.Models;
+@{
+    ViewBag.Title = "ClassHomePage";
+    Layout = "~/Views/Shared/_ClientSite.cshtml";
+}
+
+<!-- Breadcrumb Section Begin -->
+<section class="breadcrumb-section set-bg" data-setbg=@Url.Content("~/ClientAsset/img/breadcrumb-bg.jpg")>
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12 text-center">
+                <div class="breadcrumb-text">
+                    <h2>Timetable</h2>
+                    <div class="bt-option">
+                        <a href="./index.html">Home</a>
+                        <a href="#">Pages</a>
+                        <span>Services</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+</section>
+<!-- Breadcrumb Section End -->
+<!-- Class Timetable Section Begin -->
+<section class="class-timetable-section spad">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-6">
+                <div class="section-title">
+                    <span>Find Your Time</span>
+                    <h2>Find Your Time</h2>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="table-controls">
+                    <ul>
+                        <li class="active" data-tsfilter="all">All event</li>
+                        <li data-tsfilter="fitness">Fitness tips</li>
+                        <li data-tsfilter="motivation">Motivation</li>
+                        <li data-tsfilter="workout">Workout</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="class-timetable">
+                    @{
+                        var list = ViewData["TimeList"] as List<GymTimeTableDTO>;
+
+                        var grouped = list
+                            .GroupBy(x => x.StartTime + " - " + x.EndTime)
+                            .ToDictionary(
+                                g => g.Key,
+                                g => g.ToList()
+                            );
+
+                        string[] days = { "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday" };
+                    }
+
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th></th>
+                                @foreach (var d in days)
+                                {
+                                    <th>@d</th>
+                                }
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @foreach (var slot in grouped)
+                            {
+                                <tr>
+                                    <td class="class-time">@slot.Key</td>
+
+                                    @foreach (var day in days)
+                                    {
+                                        var data = slot.Value.FirstOrDefault(x => x.DayName == day);
+
+                                        if (data != null)
+                                        {
+                                            <td class="dark-bg hover-bg ts-meta" data-tsmeta="workout">
+                                                <h5>@data.Description</h5>
+                                                <span>@data.Tariner</span>
+                                            </td>
+                                        }
+                                        else
+                                        {
+                                            <td class="blank-td"></td>
+                                        }
+                                    }
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+
+
+                  
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Class Timetable Section End -->
+<!-- Get In Touch Section Begin -->
+<div class="gettouch-section">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4">
+                <div class="gt-text">
+                    <i class="fa fa-map-marker"></i>
+                    <p>333 Middle Winchendon Rd, Rindge,<br /> NH 03461</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="gt-text">
+                    <i class="fa fa-mobile"></i>
+                    <ul>
+                        <li>125-711-811</li>
+                        <li>125-668-886</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="gt-text email">
+                    <i class="fa fa-envelope"></i>
+                    <p>Support.gymcenter@gmail.com</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- Get In Touch Section End -->

@@ -1,0 +1,71 @@
+﻿@model GymSystem2.Models.RegistrationDTO
+@{
+    ViewBag.Title = "LoginForm";
+    Layout = "~/Views/Shared/_ClientSite.cshtml";
+}
+@using (Html.BeginForm("LoginForm", "ClientLogIn", FormMethod.Post))
+{ 
+
+<section class="classes-section spad" style="padding:60px 0;">
+    <div class="container mt-5">
+
+        <div class="row">
+            <div class="col-lg-6 offset-lg-3 text-center mb-4">
+                <h2 class="fw-bold text-white">User Login</h2>
+            </div>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+
+                <div class="card shadow-lg p-5 rounded-4" style="border: 0; background-color: #ff6600;">
+                    <div class="card-body">
+
+                        <div class="row g-4">
+
+                            <!-- Email -->
+                            <div class="col-md-12">
+                                @Html.LabelFor(m => m.Email, new { @class = "form-label fw-semibold" })
+                                @Html.TextBoxFor(m => m.Email,
+     new { @class = "form-control form-control-lg", placeholder = "Enter your email", type = "email"
+     })
+                            </div>
+
+                            <!-- Password -->
+                            <div class="col-md-12">
+                                @Html.Label("Password", new { @class = "form-label fw-semibold" })
+                                @Html.TextBoxFor(m => m.PasswordHash,
+new
+{
+@class = "form-control form-control-lg",
+placeholder = "Enter Password",
+type = "password"
+})
+                            </div>
+
+                        </div>
+
+                        <!-- Submit Button -->
+                        <div class="text-center mt-5">
+                            <button class="btn btn-dark btn-lg px-5 py-2 rounded-3">
+                                Login
+                            </button>
+                        </div>
+
+                        <!-- Register Link -->
+                        <div class="text-center mt-3">
+                            <p class="text-white">
+                                Don’t have an account?
+                                <a href="@Url.Action("RegForm", "Registration")" class="text-dark fw-bold">Register Now</a>
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+}

@@ -1,0 +1,78 @@
+﻿@model GymSystem2.Models.GymTimeTableDTO
+
+@{
+    Layout = "~/Views/Shared/_AdminSite.cshtml";
+}
+
+
+@using (Html.BeginForm("TimeTableForm", "GymTimeTable", FormMethod.Post))
+{
+    <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h3>Gym Time Table Management</h3>
+            <a class="btn btn-info text-white" href="@Url.Action("TimeTableList","GymTimeTable")"><i class="fa fa-angle-left"></i> See</a>
+        </div>
+
+        <div class="card-body">
+            <div class="mb-3">
+                @Html.LabelFor(m => m.DayName)
+                @Html.DropDownListFor(m => m.DayName,
+             new List<SelectListItem> {
+                        new SelectListItem { Text="Monday", Value="Monday" },
+                        new SelectListItem { Text="Tuesday", Value="Tuesday" },
+                        new SelectListItem { Text="Wednesday", Value="Wednesday" },
+                        new SelectListItem { Text="Thursday", Value="Thursday" },
+                        new SelectListItem { Text="Friday", Value="Friday" },
+                        new SelectListItem { Text="Saturday", Value="Saturday" },
+                        new SelectListItem { Text="Sunday", Value="Sunday" }
+             },
+             "-- Select Day --",
+             new { @class = "form-select" })
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.StartTime)
+                @Html.TextBoxFor(m => m.StartTime, "{0:hh\\:mm}", new { @type = "time", @class = "form-control" })
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.EndTime)
+                @Html.TextBoxFor(m => m.EndTime, "{0:hh\\:mm}", new { @type = "time", @class = "form-control" })
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.TrainerId)
+                @if (ViewData["Trainerlist"] != null)
+                {
+                    @Html.DropDownListFor(m => m.TrainerId, ViewData["Trainerlist"] as List<SelectListItem>, "--Select Tariner--",
+                   new { @class = "form-control", id = "ddltariner" })
+                }
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.Description)
+                @Html.TextAreaFor(m => m.Description, new { @class = "form-control" })
+            </div>
+
+            <div class="mb-3">
+                @Html.Label("Status")
+                @Html.DropDownListFor(m => m.Status,
+             new List<SelectListItem> {
+                        new SelectListItem { Text="Active", Value="true" },
+                        new SelectListItem { Text="Inactive", Value="false" }
+             },
+             new { @class = "form-select" })
+            </div>
+        </div>
+        <div class="card-footer">
+            <button class="btn btn-primary">Save</button>
+
+        </div>
+    </div>
+}
+@if (ViewBag.Message != null)
+{
+    <script>
+                    alert('@ViewBag.Message');
+    </script>
+}

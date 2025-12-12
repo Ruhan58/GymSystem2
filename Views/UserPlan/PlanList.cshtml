@@ -1,0 +1,99 @@
+﻿@using GymSystem2.Models;
+@{
+    Layout = null;  // IMPORTANT → No Master Page
+}
+<html>
+<head>
+    <title>Your Plan Details</title>
+    <style>
+        body {
+            font-family: Arial;
+            margin: 20px;
+        }
+
+        .card {
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+        }
+
+        h2 {
+            text-align: center;
+        }
+
+        .row {
+            margin: 10px 0;
+        }
+
+        .print-btn {
+            background: black;
+            color: #fff;
+            padding: 10px 20px;
+            border: none;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+    </style>
+    <link rel="stylesheet" href="~/ClientAsset/css/bootstrap.min.css" type="text/css">
+</head>
+
+<body>
+    <div class="container">
+        <div class="card">
+            <h2>Your Subscription Plan</h2>
+
+            <div class="card-body align-items-center">
+               
+                    <table class="table table-bordered">
+                        <thead>
+                            <tr>
+                                <th>Id</th>
+                                <th>User Name</th>
+                                <th>Plan Name</th>
+                                <th>Amount</th>
+                                <th>Start Date</th>
+                                <th>End Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (ViewData["Data"] != null)
+                            {
+                                int sr = 1;
+                                foreach (var item in ViewData["Data"] as List<SubscriptionTableDTO>)
+                                {
+                                    <tr>
+                                        <td>@sr</td>
+                                        <td>@item.UserName</td>
+                                        <td>@item.MembershipPlanName</td>
+                                        <td>@item.Amount</td>
+                                        <td>@item.StartDate</td>
+                                        <td>@item.EndDate</td>
+                                    </tr>
+                                    sr++;
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="6" class="text-center text-danger fw-bold">
+                                        You Do Not Have Any Active Plan
+                                    </td>
+                                </tr>
+                            }
+
+                        </tbody>
+                    </table>
+                </div>
+        
+            <button class="btn btn-primary" onclick="window.print()">Print Receipt</button>
+        </div>
+    </div>
+</body>
+</html>
+@if(TempData["msg"] != null)
+            {
+                <script>
+                    alert('@TempData["msg"]');
+                    window.location.href="@Url.Action("LoginForm", "ClientLogIn")";
+                </script>
+            }

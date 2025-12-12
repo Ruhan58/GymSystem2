@@ -1,0 +1,144 @@
+﻿@model GymSystem2.Models.RegistrationDTO
+@{
+    ViewBag.Title = "RegForm";
+    Layout = "~/Views/Shared/_ClientSite.cshtml";
+}
+
+<section class="classes-section spad" style="padding:60px 0;">
+    <div class="container mt-5">
+
+        <div class="row">
+            <div class="col-lg-6 offset-lg-3 text-center mb-4">
+                <h2 class="fw-bold text-white">User Registration</h2>
+            </div>
+        </div>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+
+                <div class="card shadow-lg p-5 rounded-4" style="border: 0; background-color:darkgray; ">
+
+                    <div class="card-body">
+                        @using (Html.BeginForm("RegForm", "Registration", FormMethod.Post))
+                        {
+                            <div class="row g-4">
+
+                                <!-- Full Name -->
+                                <div class="col-md-6">
+                                    @Html.LabelFor(m => m.FullName, new { @class = "form-label fw-semibold" })
+                                    @Html.TextBoxFor(m => m.FullName,
+      new
+      {
+          @class = "form-control form-control-lg",
+          placeholder = "Enter your full name"
+      })
+                                </div>
+
+                                <!-- Email -->
+                                <div class="col-md-6">
+                                    @Html.LabelFor(m => m.Email, new { @class = "form-label fw-semibold" })
+                                    @Html.TextBoxFor(m => m.Email,
+      new
+      {
+          @class = "form-control form-control-lg",
+          type = "email",
+          placeholder = "Enter your email"
+      })
+                                </div>
+
+                                <!-- Password -->
+                                <div class="col-md-6">
+                                    @Html.Label("Password", new { @class = "form-label fw-semibold" })
+                                    @Html.Password("PasswordHash", null,
+      new
+      {
+          @class = "form-control form-control-lg",
+          placeholder = "Enter password"
+      })
+                                </div>
+
+                                <!-- Phone -->
+                                <div class="col-md-6">
+                                    @Html.LabelFor(m => m.Phone, new { @class = "form-label fw-semibold" })
+                                    @Html.TextBoxFor(m => m.Phone,
+      new
+      {
+          @class = "form-control form-control-lg",
+          placeholder = "Enter phone number"
+      })
+                                </div>
+
+                                <!-- Gender -->
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold">Gender</label>
+                                    <div class="d-flex gap-4 mt-2">
+                                        <label>
+                                            @Html.RadioButtonFor(m => m.Gender, "Male") Male
+                                        </label>
+                                        <label>
+                                            @Html.RadioButtonFor(m => m.Gender, "Female") Female
+                                        </label>
+                                        <label>
+                                            @Html.RadioButtonFor(m => m.Gender, "Other") Other
+                                        </label>
+                                    </div>
+                                </div>
+
+                                <!-- DOB -->
+                                <div class="col-md-6">
+                                    @Html.LabelFor(m => m.DOB, new { @class = "form-label fw-semibold" })
+                                    @Html.TextBoxFor(m => m.DOB,
+      new
+      {
+          @class = "form-control form-control-lg",
+          type = "date"
+      })
+                                </div>
+
+                                <!-- Address -->
+                                <div class="col-md-12">
+                                    @Html.LabelFor(m => m.Address, new { @class = "form-label fw-semibold" })
+                                    @Html.TextAreaFor(m => m.Address,
+      new
+      {
+          @class = "form-control form-control-lg",
+          rows = 3,
+          placeholder = "Enter full address"
+      })
+                                </div>
+
+                                <!-- Is Active -->
+                                <div class="col-md-12 mt-3">
+                                    <label class="form-label fw-semibold">Agree Status</label><br>
+                                    <label class="switch">
+                                        @Html.CheckBoxFor(m => m.IsActive, new { @checked = "checked" })
+                                        <span>Agree</span>
+                                    </label>
+                                </div>
+
+                            </div>
+
+                            <!-- Submit Button -->
+                            <div class="text-center mt-5">
+                                <button class="btn btn-dark btn-lg px-5 py-2 rounded-3">
+                                    Register User
+                                </button>
+                            </div>
+                        }
+                        </div>
+                    
+
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </section>
+    @if (TempData["msg"] != null)
+    {
+        <script>
+            alert('@TempData["msg"]');
+            window.location.href = '@Url.Action("LoginForm", "ClientLogIn")';
+        </script>
+    }

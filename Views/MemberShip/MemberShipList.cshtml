@@ -1,0 +1,72 @@
+﻿@using GymSystem2.Entity.Modals
+
+@{
+    ViewBag.Title = "Membership List";
+    Layout = "~/Views/Shared/_AdminSite.cshtml";
+}
+@using (Html.BeginForm("MemberShipList", "MemberShip", FormMethod.Post))
+{
+    <div class="container mt-4">
+        <div class="card">
+            <div class="card-header d-flex justify-content-between align-items-center">
+                <h2 class="mb-4">Membership Plans</h2>
+                <a href="@Url.Action("MemberShipForm")" class="btn btn-info mb-3">+ Add New Plan</a>
+
+            </div>
+
+
+
+            <table class="table table-bordered table-hover">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Plan Name</th>
+                        <th>Duration (Months)</th>
+                        <th>Price</th>
+                        <th>Status</th>
+                        <th>Description</th>
+                        <th>Edit</th>
+                        <th>Delete</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (ViewData["MemberList"] != null)
+                    {
+                        foreach (var item in ViewData["MemberList"] as List<MembershipPlanTbl>)
+                        {
+                            <tr>
+                                <td>@item.PlanId</td>
+                                <td>@item.PlanName</td>
+                                <td>@item.DurationInMonths</td>
+                                <td>₹@item.Price</td>
+                                <td>
+                                    @(item.Status ? "Active" : "Inactive")
+                                </td>
+                                <td>@item.Description</td>
+
+                                <td>
+                                    <a href="@Url.Action("MemberShipForm/" + item.PlanId, "MemberShip")" class="btn btn-warning btn-sm">Edit</a>
+
+                                </td>
+                                <td>
+                                    <a class="btn btn-danger btn-sm" href="@Url.Action("Delete/"+item.PlanId)"
+                                       onclick="return confirm('Are you sure to delete this plan?');">Delete</a>
+                                </td>
+                            </tr>
+                        }
+
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+}
+@if (TempData["Message"] != null)
+{
+    <script>
+        alert('@TempData["Message"]');
+    </script>
+
+}

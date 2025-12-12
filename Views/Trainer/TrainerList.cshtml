@@ -1,0 +1,62 @@
+﻿@using GymSystem2.Entity.Modals;
+@{
+    Layout = "~/Views/Shared/_AdminSite.cshtml";
+}
+@using (Html.BeginForm("TrainerList", "Trainer", FormMethod.Post))
+{
+    <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h3>Add Trainer</h3>
+            <a href="@Url.Action("TrainerForm", "Trainer")" class="btn btn-info text-white">Add</a>
+        </div>
+
+        <div class=" card-body">
+
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Phone</th>
+                        <th>Email</th>
+                        <th>Salary</th>
+                        <th>Experience</th>
+                        <th>Joining Date</th>
+                        <th>Status</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    @if (ViewData["Data"] != null)
+                    {
+
+                        foreach (var item in ViewData["Data"] as List<TrainerTbl>)
+                        {
+                            <tr>
+                                <td>@item.TrainerId</td>
+                                <td>@item.TrainerName</td>
+                                <td>@item.Phone</td>
+                                <td>@item.Email</td>
+                                <td>@item.Salary</td>
+                                <td>@item.Experience</td>
+                                <td>@item.JoiningDate.ToString("dd-MM-yyyy")</td>
+                                <td>@(item.Status ? "Active" : "Inactive")</td>
+                                <td>
+                                    <a href="@Url.Action("TrainerForm/" + item.TrainerId, "Trainer")" class="btn btn-warning btn-sm">Edit</a>
+                                    <a href="@Url.Action("Delete/" + item.TrainerId)" onclick="return confirm('Are You Sure Delete Data?0')" class="btn btn-danger btn-sm">Delete</a>
+                                </td>
+                            </tr>
+                        }
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}
+@if (TempData["msg"] != null)
+{
+    <script>
+                    alert('@TempData["msg"]');
+    </script>
+}

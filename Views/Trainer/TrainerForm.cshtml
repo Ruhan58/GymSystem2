@@ -1,0 +1,87 @@
+﻿
+@model GymSystem2.Models.TrainerTblDTO
+@{
+    Layout = "~/Views/Shared/_AdminSite.cshtml";
+}
+
+@using (Html.BeginForm("TrainerForm", "Trainer", FormMethod.Post , new { enctype = "multipart/form-data" }))
+{
+
+    <div class=" card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <h3>Add Trainer</h3>
+            <a href="@Url.Action("TrainerList","Trainer")" class="btn btn-info text-white">List</a>
+        </div>
+        <div class=" card-body">
+
+
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.TrainerName)
+                @Html.TextBoxFor(m => m.TrainerName, new { @class = "form-control" })
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.Phone)
+                @Html.TextBoxFor(m => m.Phone, new { @class = "form-control" })
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.Email)
+                @Html.TextBoxFor(m => m.Email, new { @class = "form-control" })
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.Salary)
+                @Html.TextBoxFor(m => m.Salary, new { @class = "form-control" })
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.Experience)
+                @Html.TextBoxFor(m => m.Experience, new { @class = "form-control" })
+            </div>
+
+            <div class="mb-3">
+                @Html.LabelFor(m => m.JoiningDate)
+                @Html.TextBoxFor(m => m.JoiningDate, "{0:yyyy-MM-dd}", new { @type = "date", @class = "form-control" })
+            </div>
+            <div class="mb-3">
+                @Html.Label("Image")
+                @Html.TextBoxFor(m => m.ImageUpload, new { type = "file", @class = "form-control" })
+                @if (Model != null)
+                {
+
+
+                    if (!string.IsNullOrEmpty(Model.Image))
+                    {
+                        <img height="250" width="250" src="@Url.Content(Model.Image)" />
+                        @Html.HiddenFor(m => m.Image)
+                    }
+                }
+            </div>
+            <div class="mb-3">
+                @Html.Label("Status")
+                @Html.DropDownListFor(m => m.Status,
+                    new List<SelectListItem>
+         {
+             new SelectListItem { Text = "Active", Value = "true" },
+             new SelectListItem { Text = "Inactive", Value = "false" }
+         },
+                    "-- Select Status --",
+                    new { @class = "form-select" })
+            </div>
+        </div>
+        <div class="card-footer">
+            <input type="submit" value="Add Trainer" class="btn btn-primary" />
+
+        </div>
+
+    </div>
+}
+
+@if (ViewBag.Message != null)
+{
+    <script>
+                    alert('@ViewBag.Message');
+    </script>
+}

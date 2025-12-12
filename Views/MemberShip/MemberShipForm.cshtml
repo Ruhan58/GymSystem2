@@ -1,0 +1,67 @@
+﻿@model GymSystem2.Models.MemberShipFormDTO
+@{
+    ViewBag.Title = "Add Membership";
+    Layout = "~/Views/Shared/_AdminSite.cshtml";
+}
+
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header justify-content-between align-items-center d-flex">
+            <h3>Add MemberShip Plan</h3>
+            <a href="@Url.Action("MemberShipList","MemberShip")" class="btn btn-info">List</a>
+        </div>
+
+
+        @using (Html.BeginForm("MemberShipForm", "MemberShip", FormMethod.Post))
+        {
+            <div class="card p-4 shadow-lg">
+
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.PlanName)
+                    @Html.TextBoxFor(m => m.PlanName, new { @class = "form-control", placeholder = "Enter Plan Name" })
+                    @Html.ValidationMessageFor(m => m.PlanName, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.DurationInMonths, "Duration (Months)")
+                    @Html.TextBoxFor(m => m.DurationInMonths, new { @class = "form-control", type = "number", min = "1" })
+                    @Html.ValidationMessageFor(m => m.DurationInMonths, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.Price)
+                    @Html.TextBoxFor(m => m.Price, new { @class = "form-control", type = "number", step = "0.01" })
+                    @Html.ValidationMessageFor(m => m.Price, "", new { @class = "text-danger" })
+                </div>
+
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.Description)
+                    @Html.TextAreaFor(m => m.Description, new { @class = "form-control", rows = 4, placeholder = "Plan Description" })
+                </div>
+
+                <div class="mb-3">
+                    @Html.LabelFor(m => m.Status, "Status", new { @class = "form-label" })
+                    @Html.DropDownListFor(m => m.Status,
+                        new List<SelectListItem>
+                        {
+                            new SelectListItem { Text = "Active", Value = "true" },
+                            new SelectListItem { Text = "Inactive", Value = "false" }
+                        },
+                        "-- Select Status --",
+                        new { @class = "form-select" }
+                    )
+                </div>
+
+
+                <input type="submit" value="Submit" class="btn btn-primary" />
+            </div>
+        }
+    </div>
+</div>
+@if (ViewBag.Message != null)
+{
+    <script>
+        alert('@ViewBag.Message');
+    </script>
+
+}
