@@ -1,0 +1,50 @@
+﻿@using GymSystem2.Models; 
+@{
+    ViewBag.Title = "PlanList";
+    Layout = "~/Views/Shared/_AdminSite.cshtml";
+}
+
+<div class="card">
+    <div class="card-header">
+        <h3>Subscription List</h3>
+    </div>
+    <div class="card-body">
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Id</th>
+                    <th>User Name</th>
+                    <th>Amount</th>
+                    <th>Plan Name</th>
+                    <th>Start Date</th>
+                    <th>End Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                @if (ViewData["Data"] != null)
+                {
+                    int sr = 1;
+                    foreach (var item in ViewData["Data"] as List<SubscriptionTableDTO>)
+                    {
+                        <tr>
+                            <td>@sr</td>
+                            <td>@item.UserName</td>
+                            <td>@item.Amount</td>
+                            <td>@item.MembershipPlanName</td>
+                            <td>@item.StartDate</td>
+                            <td>@item.EndDate</td>
+                            <td><a href="@Url.Action("PlanForm/"+item.SubscriptionId,"PlanListAction")"></a>View</td>
+                        </tr>
+                        sr++;
+                    }
+                }
+
+            </tbody>
+        </table>
+    </div>
+    <div class="card-footer">
+
+    </div>
+</div>
+

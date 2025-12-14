@@ -1,0 +1,56 @@
+﻿@model GymSystem2.Models.SubscriptionTableDTO
+@{
+    ViewBag.Title = "PlanForm";
+    Layout = "~/Views/Shared/_AdminSite.cshtml";
+}
+
+<h2>PlanForm</h2>
+
+<div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center ">
+        <h3>Plans Action Form</h3>
+        <a class="btn btn-info text-white"><i class="fa fa-arrow-left"></i>Back</a>
+    </div>
+    <div class="card-body">
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                @Html.LabelFor(m => m.UserName, "User Name", new { @class = "form-label" })
+                @Html.TextBoxFor(m => m.UserName,
+                    new { @class = "form-control", @readonly = "readonly" })
+            </div>
+            <div class="col-md-6 mb-3">
+                @Html.LabelFor(m => m.Email, "User Email", new { @class = "form-label" })
+                @Html.TextBoxFor(m => m.Email,
+                    new { @class = "form-control", @readonly = "readonly" })
+            </div>
+            <div class="col-md-6 mb-3 ">
+                @Html.LabelFor(m => m.Contact, "Contact", new { @class = "form-label" })
+                @Html.TextBoxFor(m => m.Contact, new { @class = "form-control", @readonly = "readonly" })
+            </div>
+            <div class="col-md-6 mb-3 ">
+                @Html.LabelFor(m => m.Address, "Address", new { @class = "form-label" })
+                @Html.TextBoxFor(m => m.Address, new { @class = "form-control", @readonly = "readonly" })
+            </div>
+            <div class="col-md-6 mb-3 ">
+                @Html.LabelFor(m => m.Amount, "Amount", new { @class = "form-label" })
+                @Html.TextBoxFor(m => m.Amount, new { @class = "form-control", @readonly = "readonly" })
+            </div>
+            <div class="col-md-6 mb-3 ">
+                @Html.LabelFor(m => m.MembershipPlanName, "Plan Name", new { @class = "form-label" })
+                @Html.TextBoxFor(m => m.MembershipPlanName, new { @class = "form-control", @readonly = "readonly" })
+            </div>
+            <div class="col-md-6 mb-3 ">
+                @Html.LabelFor(m => m.StartDate, "Start Date", new { @class = "form-label" })
+                @Html.TextBoxFor(m => m.StartDate, new { @class = "form-control", @readonly = "readonly" })
+            </div>
+            <div class="col-md-6 mb-3 ">
+                @Html.LabelFor(m => m.EndDate, "End Date", new { @class = "form-label" })
+                @Html.TextBoxFor(m => m.EndDate, new { @class = "form-control", @readonly = "readonly" })
+            </div>
+        </div>
+       
+    </div>
+    <div class="card-footer">
+        <input type="submit" value="Delete" class="btn btn-danger" onclick="return confirm('Are You Sure Delete This Data')" />
+    </div>
+</div>

@@ -27,7 +27,7 @@ namespace GymSystem2.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult> LoginForm(RegistrationDTO Modal)
+        public async Task<ActionResult> LoginForm(RegistrationDTO Modal,int id=0)
         {
             var user = await _db.CheckLogIn(new UserTbl
             {
@@ -38,10 +38,16 @@ namespace GymSystem2.Controllers
             if (user != null)
 
             {
+                if (id > 0)
+                {
+                    Session["UserId"] = user.UserId;
 
-                Session["UserId"] = user.UserId; 
-
-                return RedirectToAction("ClientHomePage", "ClientHomePage");
+                    return RedirectToAction("SubscriptionForm/"+id, "ClientSubscriptionPage");
+                }
+                else
+                {
+                    return RedirectToAction("ClientHomePage", "ClientHomePage");
+                }
             }
             else
             {

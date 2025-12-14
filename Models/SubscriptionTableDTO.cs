@@ -12,8 +12,9 @@ namespace GymSystem2.Models
         public string UserName { get; set; }
         public int MembershipPlanId { get; set; }
         public string MembershipPlanName { get;set; }
-        public DateTime StartDate { get; set; }
-        public DateTime EndDate { get; set; }
+        public string Email { get; set; }
+        public DateTime? EndDate { get; set; }
+        public DateTime? StartDate { get; set; }
         public int DurationMonth { get; set; }
         public decimal Amount { get; set; }
         public string PaymentMethod { get; set; }

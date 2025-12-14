@@ -147,9 +147,11 @@
     <Compile Include="Controllers\ClientSiteServicesPageController.cs" />
     <Compile Include="Controllers\ClientSubscriptionPageController.cs" />
     <Compile Include="Controllers\ClientTeamPageController.cs" />
+    <Compile Include="Controllers\ExpiredPlanController.cs" />
     <Compile Include="Controllers\GymTimeTableController.cs" />
     <Compile Include="Controllers\HomeController.cs" />
     <Compile Include="Controllers\MemberShipController.cs" />
+    <Compile Include="Controllers\PlanListActionController.cs" />
     <Compile Include="Controllers\RegistrationController.cs" />
     <Compile Include="Controllers\SubListAdminController.cs" />
     <Compile Include="Controllers\TrainerController.cs" />
@@ -444,6 +446,8 @@
     <Content Include="Views\ClientLogIn\LoginForm.cshtml" />
     <Content Include="Views\UserPlan\PlanList.cshtml" />
     <Content Include="Views\SubListAdmin\SubscriptionList.cshtml" />
+    <Content Include="Views\ExpiredPlan\PlanList.cshtml" />
+    <Content Include="Views\PlanListAction\PlanForm.cshtml" />
   </ItemGroup>
   <ItemGroup>
     <Folder Include="App_Data\" />

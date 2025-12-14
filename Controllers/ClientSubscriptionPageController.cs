@@ -37,7 +37,9 @@ namespace GymSystem2.Controllers
                         MembershipPlanId=data.PlanId,
                         DurationMonth=data.DurationInMonths,
                         MembershipPlanName=data.PlanName,
-                        Amount=data.Price
+                        Amount=data.Price,
+                        StartDate=null,
+                        EndDate=null
                     });
                 }
                 return View();
@@ -61,9 +63,9 @@ namespace GymSystem2.Controllers
                     UserId=Modal.UserId,
                     Amount=Modal.Amount,
                     MembershipPlanId=id,
-                    StartDate=Modal.StartDate,
+                    StartDate=(DateTime)Modal.StartDate,
                     
-                    EndDate=Modal.EndDate,
+                    EndDate=(DateTime)Modal.EndDate,
                     PaymentMethod=Modal.PaymentMethod,
 
                 });

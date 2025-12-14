@@ -71,7 +71,13 @@
                                 <div class="col-md-6">
                                     @Html.LabelFor(m => m.StartDate, new { @class = "form-label" })
                                     @Html.TextBoxFor(m => m.StartDate,
-                        new { @class = "form-control", id = "StartDate", placeholder = "DD/MM/YYYY" ,type="Date" })
+      new
+{
+          @class = "form-control",
+          id = "StartDate",
+          placeholder = "DD/MM/YYYY",
+          autocomplete = "off"
+      })
 
                                     @Html.HiddenFor(m => m.DurationMonth, new { id = "DurationInMonths" })
                                 </div>
@@ -82,7 +88,13 @@
 
                                     @Html.LabelFor(m => m.EndDate, new { @class = "form-label fw-semibold" })
                                     @Html.TextBoxFor(m => m.EndDate,
-  new { @class = "form-control", id = "EndDate", @readonly = "readonly", placeholder = "DD/MM/YYYY" })
+    new
+{
+        @class = "form-control",
+        id = "EndDate",
+        placeholder = "DD/MM/YYYY",
+        @readonly = "readonly"
+    })
 
                                 </div>
 
@@ -118,6 +130,12 @@
     <script>
         $(document).ready(function () {
 
+            $("#StartDate").datepicker({
+                dateFormat: "dd/mm/yy",
+                changeMonth: true,
+                changeYear: true,
+                minDate: 0
+            });
             $("#StartDate").on("change", function () {
 
                 let startDate = $("#StartDate").val();
@@ -125,15 +143,19 @@
 
                 if (startDate && duration) {
 
-                    let parts = startDate.split("-");
-                    let start = new Date(parts[0], parts[1] - 1, parts[2]);
+                    let parts = startDate.split("/");
+                    let start = new Date(parts[2], parts[1] - 1, parts[0]);
 
                     start.setMonth(start.getMonth() + parseInt(duration));
 
                     let day = ("0" + start.getDate()).slice(-2);
                     let month = ("0" + (start.getMonth() + 1)).slice(-2);
                     let year = start.getFullYear();
-                    $("#EndDate").val(`${day}/${month}/${year}`);
+
+                    $("#EndDate").val(day + "/" + month + "/" + year);
+                }
+                else {
+                    $("#EndDate").val(""); // blank
                 }
             });
 
